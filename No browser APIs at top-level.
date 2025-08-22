@@ -1,0 +1,56 @@
+// This file is intended for utility functions that don't directly interact with the DOM.
+
+/**
+ * Checks if a value is a valid string.
+ * @param {*} value - The value to check.
+ * @returns {boolean} True if the value is a non-empty string, false otherwise.
+ */
+export const isValidString = (value) => {
+  return typeof value === 'string' && value.trim().length > 0;
+};
+
+/**
+ * Checks if a value is a valid email format.
+ * @param {string} email - The email string to validate.
+ * @returns {boolean} True if the email format is valid, false otherwise.
+ */
+export const isValidEmail = (email) => {
+  if (!isValidString(email)) return false;
+  // Basic email regex
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+};
+
+/**
+ * Checks if a value is a valid phone number format (basic check).
+ * @param {string} phone - The phone number string to validate.
+ * @returns {boolean} True if the phone number format is valid, false otherwise.
+ */
+export const isValidPhone = (phone) => {
+  if (!isValidString(phone)) return false;
+  // Basic check for digits and optional '+' or '-'
+  const phoneRegex = /^[+]?[\d\s-()]+$/;
+  return phoneRegex.test(phone);
+};
+
+/**
+ * Safely loads an image with a delay for demonstration purposes.
+ * In a real app, this would be handled by Intersection Observer or similar.
+ * @param {string} src - The image source.
+ * @param {Function} onLoad - Callback function when image is loaded.
+ */
+export const lazyLoadImage = (src, onLoad) => {
+  if (typeof window !== 'undefined') {
+    const img = new Image();
+    img.src = src;
+    img.onload = () => {
+      // Simulate a slight delay for visual effect if needed
+      setTimeout(() => onLoad(img), 100);
+    };
+    img.onerror = () => {
+      console.error(`Failed to load image: ${src}`);
+      // Optionally call onLoad with a placeholder or error state
+      onLoad(null);
+    };
+  }
+};
